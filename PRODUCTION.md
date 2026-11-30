@@ -68,6 +68,39 @@ plus rapide le ton et les scènes, plus de trucs un peu WTF dans la réflexion. 
   « Et si Paris tournait 10 fois plus vite ? », « Combien de baguettes pour remplir la tour Eiffel ? »).
 Ne pas en changer sans sa demande.
 
+## FORMAT v5 « DANS CETTE VILLE » (demande de l'utilisateur, 30/11 : « à partir de mardi fais ça comme vidéo, très similaire ou mieux »)
+À partir du 01/12, TOUTES les vidéos suivent ce format, jusqu'à nouvel ordre. Il prime sur TON v4 / v4.1 et sur la rotation A/B/C
+quand ils se contredisent (rythme, voix, charte, boucle, contrôles restent valables).
+Référence : TikTok @by.merveille « Être PETIT = RICHE » (30/11 : 1,3 M de vues, 181 k j'aime, 64 s). On reprend la MÉCANIQUE,
+jamais l'histoire : interdit de refaire la règle « ta taille fixe ta richesse » ou le retournement « le maire est le plus petit ».
+- Principe : une ville imaginaire où une règle absurde décide de la vie de chacun. Une fable courte, avec un héros, une enquête,
+  une révélation sur l'origine de la règle et un retournement final qui empire tout.
+- Structure (≈ 62 s, Gérard +25 %, 190–230 mots) :
+  1. 0–3 s : « Dans cette ville, [règle en une phrase]. » + l'image de la règle en action (portique, écran, compteur géant).
+  2. 3–9 s : deux exemples chiffrés qui s'opposent (« À X, tu vis comme un roi. À Y, tu n'as presque aucun droit. ») + une
+     phrase-règle (« Chaque [unité] change ta vie. »), montrés sur des écrans/panneaux dans le décor.
+  3. 9–25 s : le héros (prénom simple) et son quotidien pénible, face à un voisin avantagé (écran partagé ou triptyque).
+  4. ≈ 25 s : « Mais personne ne sait vraiment pourquoi cette loi existe. » (relance)
+  5. 25–45 s : l'enquête — le héros entre dans un lieu interdit (mairie, archives, tour de contrôle…), découvre des indices
+     visuels (statues, portraits, registre, vieille photo).
+  6. 45–58 s : la révélation (qui a inventé la règle et pourquoi : il en profite).
+  7. 58–64 s : le retournement — un nouveau décret encore pire, dernière image forte, fin ouverte (pas de résolution).
+- Image : ville-jouet en 3D (engine/toytown.js) et personnages en blocs à grosse tête, visages expressifs (engine/toon.js ;
+  setFace : smile, neutral, sad, shock, angry, smug, worried, grin, sleep). Design 100 % original (pas de personnage
+  ou de style de marque reconnaissable). Les chiffres de la règle s'affichent DANS le décor (écran de portique, panneau, ticket,
+  fiche de paie) ; à l'écran HUD seulement 1 à 3 mots choc. ≈ 30 plans, un plan toutes les 1,5–2,5 s, un visage en gros plan
+  à chaque émotion.
+- Chiffres : l'histoire est une FICTION assumée (ville imaginaire) ; ses chiffres internes (salaires, tailles, amendes) sont
+  inventés, cohérents entre eux et ronds. Tout fait présenté comme réel (« en France, un adulte dort en moyenne… ») reste
+  vérifié et sourcé dans pNN/sources.md (qui note aussi « fiction : chiffres de l'histoire inventés »).
+- Légende TikTok : « [Règle en 3 mots] = [conséquence] 🤑 » + 1–2 phrases de résumé avec le prénom du héros + « Et toi… ? 👇 »
+  + #danscetteville + 3–4 hashtags du thème. Titre YouTube : « Dans cette ville, … » (≤ 60 caractères) + 1 émoji.
+- Idées de règles (originales ; choisir celle qui n'est pas encore dans concepts.md) : chaque mot prononcé coûte 1 € ;
+  ton loyer dépend de ton nombre d'abonnés ; plus tu souris, plus tu es payé ; chaque mensonge te fait vieillir d'un an ;
+  la gravité dépend de ton salaire ; interdit de marcher à moins de 5 km/h ; tu rends 1 h de sommeil par nuit à la mairie ;
+  ta note de voisin sur 10 décide de ta maison ; plus tu es lent, plus ta journée est longue.
+- Format noté [D] dans concepts.md. La rotation A/B/C est suspendue tant que l'utilisateur demande ce format.
+
 ## Étapes
 1. Installation selon le RUNBOOK (si pas déjà fait dans l'espace de travail). Voix edge-tts à travers le proxy :
    dans tts.py, avant d'importer edge_tts : `import certifi; certifi.where=lambda: '/root/.ccr/ca-bundle.crt'`,
@@ -81,6 +114,7 @@ Ne pas en changer sans sa demande.
    FORMATS EN ROTATION (RUNBOOK §0, v3) : A « Quelle taille / combien… ? » · B « Et si [phénomène] à Paris ? » ·
    C « À l'échelle » (objet géant ou minuscule comparé à Paris). Jamais deux fois de suite le même format :
    lire la lettre de la dernière ligne de concepts.md et choisir un sujet d'un autre format.
+   DEPUIS LE 01/12 : format D « Dans cette ville » (section FORMAT v5) pour chaque vidéo ; ignorer la recherche de sujet ci-dessus.
 4. Recherche + script (TON v4) : 210–240 mots à +25 %, structure en 5 temps du doc ; 1re phrase = la question avec le LIEU et un CHIFFRE ou
    un enjeu concret, dite avant 0,5 s ; annoncer tôt le nombre de paliers (promesse ouverte) ; dernière phrase = question
    binaire qui renvoie au début (boucle) ; durée finale 61–66 s (plus d'une minute : condition du programme de rémunération TikTok), chiffres vérifiés → pNN/sources.md.

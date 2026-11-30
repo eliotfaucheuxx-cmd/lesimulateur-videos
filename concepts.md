@@ -14,4 +14,4 @@ Règle : une vidéo de plus sur les météorites, même dans un autre lieu, est 
 (Lune, trou noir…) est une parenté acceptable.
 
 Formats (RUNBOOK §0 v3) : A « Quelle taille / combien… ? » · B « Et si [phénomène] à Paris ? » · C « À l'échelle ».
-Jamais deux fois de suite le même format : après p07 [B] → p08 en A ou C.
+Depuis le 01/12 : format D « Dans cette ville » (PRODUCTION.md, FORMAT v5) pour chaque vidéo ; rotation A/B/C suspendue.
