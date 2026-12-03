@@ -1,0 +1,344 @@
+{
+ "title": "Il vendait des allumettes à 5 ans… puis il a créé IKEA",
+ "style": "paper",
+ "seed": 5,
+ "voice": "fr-CA-ThierryNeural",
+ "rate": "+35%",
+ "storeName": "IKEA",
+ "cast": {
+  "kid": {
+   "h": 1.05,
+   "age": "child",
+   "hairCol": "#e8c46a",
+   "hairStyle": "tuft",
+   "shirt": "#2f6fd1",
+   "pants": "#6b5038",
+   "hat": "beanie",
+   "hatCol": "#c0392b",
+   "face": "grin"
+  },
+  "teen": {
+   "h": 1.7,
+   "hairCol": "#e8c46a",
+   "hairStyle": "short",
+   "shirt": "#2f6fd1",
+   "pants": "#3a3f46",
+   "face": "think"
+  },
+  "dad": {
+   "h": 1.85,
+   "hairCol": "#8a6a3a",
+   "hairStyle": "short",
+   "mustache": true,
+   "shirt": "#6b7f5a",
+   "pants": "#3a3f46",
+   "hat": "cap",
+   "hatCol": "#4a4a52",
+   "face": "smile"
+  },
+  "worker": {
+   "h": 1.8,
+   "hairCol": "#3a2a1a",
+   "hairStyle": "short",
+   "shirt": "#e9dfc8",
+   "pants": "#2c3446",
+   "face": "worried"
+  },
+  "neighbor": {
+   "h": 1.65,
+   "hairCol": "#9c9c9c",
+   "hairStyle": "long",
+   "shirt": "#c0392b",
+   "pants": "#3a3f46",
+   "face": "smile",
+   "glasses": true
+  }
+ },
+ "shots": [
+  {
+   "at": 0,
+   "set": "farm",
+   "cam": "face",
+   "who": "kid",
+   "face": "grin",
+   "pose": "wave",
+   "slam": "5 ANS"
+  },
+  {
+   "at": "l'un des hommes",
+   "set": "store",
+   "cam": "wide",
+   "slam": "MILLIARDAIRE",
+   "slamCol": "y"
+  },
+  {
+   "at": "Et tout commence",
+   "set": "farm",
+   "cam": "object",
+   "obj": "prop",
+   "prop": "matches",
+   "slam": "DES ALLUMETTES",
+   "slamCol": "w"
+  },
+  {
+   "at": "Suède",
+   "set": "farm",
+   "cam": "aerial",
+   "slam": "SUÈDE, 1930",
+   "slamCol": "w"
+  },
+  {
+   "at": "Ingvar grandit",
+   "set": "farm",
+   "cam": "track",
+   "who": "kid",
+   "walk": true,
+   "face": "smile"
+  },
+  {
+   "at": "Pas d'argent",
+   "set": "farm",
+   "cam": "medium",
+   "who": "kid",
+   "pose": "sad",
+   "face": "sad",
+   "slam": "0 €",
+   "slamCol": "r"
+  },
+  {
+   "at": "À cinq ans",
+   "set": "farm",
+   "cam": "medium",
+   "who": "kid",
+   "pose": "carry",
+   "face": "smug",
+   "prop": "matches"
+  },
+  {
+   "at": "et les revend",
+   "set": "farm",
+   "cam": "two",
+   "who": "kid",
+   "with": "neighbor",
+   "pose": "talk",
+   "face": "grin",
+   "pose2": "stand",
+   "face2": "smile"
+  },
+  {
+   "at": "avec un petit",
+   "set": "farm",
+   "cam": "object",
+   "obj": "prop",
+   "prop": "coins",
+   "slam": "+ BÉNÉFICE"
+  },
+  {
+   "at": "Puis il passe",
+   "set": "farm",
+   "cam": "medium",
+   "who": "kid",
+   "face": "grin",
+   "pose": "talk",
+   "slam": "GRAINES · POISSONS",
+   "slamCol": "w"
+  },
+  {
+   "at": "qu'il livre à vélo",
+   "set": "farm",
+   "cam": "track",
+   "who": "kid",
+   "walk": "run",
+   "prop": "bike",
+   "face": "grin"
+  },
+  {
+   "at": "Ado",
+   "set": "shop",
+   "cam": "medium",
+   "who": "teen",
+   "pose": "think",
+   "face": "think"
+  },
+  {
+   "at": "Un crayon",
+   "set": "shop",
+   "cam": "object",
+   "obj": "prop",
+   "prop": "pencil",
+   "slam": "½ ÖRE",
+   "slamCol": "w"
+  },
+  {
+   "at": "mais dix",
+   "set": "shop",
+   "cam": "object",
+   "obj": "prop",
+   "prop": "pencil",
+   "slam": "10 ÖRE",
+   "slamCol": "r"
+  },
+  {
+   "at": "Vingt fois",
+   "set": "shop",
+   "cam": "face",
+   "who": "teen",
+   "face": "shock",
+   "pose": "shock",
+   "slam": "× 20 !"
+  },
+  {
+   "at": "Pour lui",
+   "set": "shop",
+   "cam": "face",
+   "who": "teen",
+   "face": "smug",
+   "pose": "think",
+   "slam": "USINE → CLIENT",
+   "slamCol": "w"
+  },
+  {
+   "at": "À dix-sept",
+   "set": "farm",
+   "cam": "two",
+   "who": "teen",
+   "with": "dad",
+   "face": "smile",
+   "pose": "stand",
+   "face2": "smile",
+   "pose2": "talk",
+   "slam": "17 ANS",
+   "slamCol": "w"
+  },
+  {
+   "at": "pour ses bonnes",
+   "set": "farm",
+   "cam": "object",
+   "obj": "prop",
+   "prop": "coins",
+   "slam": "RÉCOMPENSE",
+   "slamCol": "w"
+  },
+  {
+   "at": "Il ne la dépense pas",
+   "set": "farm",
+   "cam": "face",
+   "who": "teen",
+   "face": "smug",
+   "pose": "think"
+  },
+  {
+   "at": "Il crée une entreprise",
+   "set": "shop",
+   "cam": "medium",
+   "who": "teen",
+   "pose": "count",
+   "face": "grin"
+  },
+  {
+   "at": "I, K",
+   "set": "farm",
+   "cam": "aerial",
+   "slam": "I · K · E · A",
+   "slamCol": "y"
+  },
+  {
+   "at": "Il vend des stylos",
+   "set": "shop",
+   "cam": "wide",
+   "who": "teen",
+   "pose": "talk",
+   "face": "smile"
+  },
+  {
+   "at": "par catalogue",
+   "set": "shop",
+   "cam": "object",
+   "obj": "prop",
+   "prop": "catalogue",
+   "slam": "CATALOGUE",
+   "slamCol": "w"
+  },
+  {
+   "at": "Mais les meubles",
+   "set": "street",
+   "cam": "object",
+   "obj": "prop",
+   "prop": "table",
+   "slam": "CASSÉS",
+   "slamCol": "r"
+  },
+  {
+   "at": "Un jour",
+   "set": "street",
+   "cam": "medium",
+   "who": "worker",
+   "pose": "carry",
+   "face": "worried",
+   "prop": "table"
+  },
+  {
+   "at": "sa voiture",
+   "set": "street",
+   "cam": "medium",
+   "who": "worker",
+   "face": "angry",
+   "pose": "shock",
+   "face2": "think",
+   "pose2": "think"
+  },
+  {
+   "at": "Alors il lui démonte",
+   "set": "street",
+   "cam": "object",
+   "obj": "prop",
+   "prop": "table",
+   "legsOff": true,
+   "hit": true
+  },
+  {
+   "at": "Le meuble en kit",
+   "set": "street",
+   "cam": "object",
+   "obj": "prop",
+   "prop": "flatpack",
+   "slam": "EN KIT !",
+   "slamCol": "y"
+  },
+  {
+   "at": "Moins cher à livrer",
+   "set": "street",
+   "cam": "medium",
+   "who": "worker",
+   "pose": "cheer",
+   "face": "grin",
+   "prop": "flatpack"
+  },
+  {
+   "at": "Deux ans",
+   "set": "store",
+   "cam": "wide",
+   "who": "teen",
+   "walk": true,
+   "face": "grin",
+   "slam": "1958"
+  },
+  {
+   "at": "Aujourd'hui",
+   "set": "store",
+   "cam": "object",
+   "obj": "prop",
+   "prop": "globe",
+   "slam": "PARTOUT",
+   "slamCol": "y"
+  },
+  {
+   "at": "Et toi",
+   "set": "farm",
+   "cam": "face",
+   "who": "kid",
+   "face": "grin",
+   "pose": "wave"
+  }
+ ]
+}

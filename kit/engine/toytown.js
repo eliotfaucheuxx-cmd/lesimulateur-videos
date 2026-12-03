@@ -7,7 +7,9 @@ const mstd = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughnes
 const shadow = (o) => { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
 const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 
-export function skyTex(top = '#5aa9f0', bot = '#d8ecff') { return canvasTex(4, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); }
+export function skyTex(top = '#5aa9f0', bot = '#d8ecff', clouds = 0) { return canvasTex(clouds ? 1024 : 4, clouds ? 512 : 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const r = rng(77); for (let i = 0; i < clouds; i++) { const cx = r() * w, cy = h * (0.18 + r() * 0.42), s = 40 + r() * 90; for (let k = 0; k < 9; k++) { const gg = g.createRadialGradient(cx + (r() - 0.5) * s * 2.4, cy + (r() - 0.5) * s * 0.5, 0, cx, cy, s); gg.addColorStop(0, 'rgba(255,255,255,0.85)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gg; g.beginPath(); g.arc(cx + (r() - 0.5) * s * 2.4, cy + (r() - 0.5) * s * 0.5, s * (0.6 + r() * 0.6), 0, 6.283); g.fill(); } } }); }
+export function pine(o = {}) { const r = rng(o.seed ?? 3); const G = new THREE.Group(); const h = o.h ?? 6 + r() * 5; const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.25, h * 0.4, 6), mstd('#5b3a22')); tr.position.y = h * 0.2; G.add(tr); const lm = mstd(['#2f6b3a', '#2a5e34', '#3a7a44'][Math.floor(r() * 3)], { flatShading: true }); for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(h * (0.24 - i * 0.05), h * 0.4, 7), lm); c.position.y = h * (0.35 + i * 0.2); G.add(c); } return shadow(G); }
 
 // lumière standard de la ville-jouet (soleil + ciel) ; renvoie { sun, hemi, aim(x,z,ext) }
 export function toyLights(scene, o = {}) {

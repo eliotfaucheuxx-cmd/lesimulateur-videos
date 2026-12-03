@@ -2,7 +2,8 @@
 // Rien à coder par épisode. Plans : { at, n, set, cam, who, with, face, face2, pose, pose2, walk, obj, screen, book, slam, slamCol, hit }
 import * as THREE from 'three';
 import { P as QS, TP, T1, clamp, lerp, E, noise1 } from './core.js';
-import { Toon, extras, faceCanvas } from './toon.js';
+import { Toon, extras as toonExtras, faceCanvas } from './toon.js';
+import { Paper } from './paper.js';
 import * as TT from './toytown.js';
 import * as H from './hud.js';
 
@@ -23,9 +24,32 @@ function nightify(s, name, interior) {
     for (const [x, z] of [[-4, 11], [4, 11], [0, 16]]) { const pl = new THREE.PointLight(0xffb36b, 30, 18, 1.6); pl.position.set(x, 4, z); s.add(pl); }
     const moon = new THREE.Mesh(new THREE.SphereGeometry(8, 24, 16), new THREE.MeshBasicMaterial({ color: 0xf2f0e6 })); moon.position.set(-60, 90, -200); s.add(moon); }
 }
+const PAPER = () => SPEC.style === 'paper';
+function extras(scene, n, seed, place, o = {}) {
+  if (!PAPER()) return toonExtras(scene, n, seed, place, o);
+  let s0 = seed * 9301 + 49297; const r = () => ((s0 = (s0 * 9301 + 49297) % 233280) / 233280);
+  const shirts = ['#e05a47', '#3f7fd1', '#f2b632', '#5cb85c', '#8e5bd1', '#ef7fb0', '#2fb5b0', '#f08a2c'];
+  const out = [];
+  for (let i = 0; i < n; i++) { const c = new Paper({ h: 1.6 + r() * 0.3, shirt: shirts[Math.floor(r() * shirts.length)], hairCol: ['#2a1d15', '#7a4a26', '#c99a4e', '#9c9c9c'][Math.floor(r() * 4)], hairStyle: ['short', 'long', 'tuft', 'bald'][Math.floor(r() * 4)], face: 'smile', seed: r() * 10 });
+    const pl = place(i, r); c.at(pl[0], pl[1], pl[2] ?? 0); c.plan = pl; scene.add(c.root); out.push(c); }
+  return out;
+}
+// accessoires (champ « prop » d'un plan) : construits une fois, posés au point « p » du décor
+const PROPF = {
+  matches() { const G = new THREE.Group(); const b = TT.box(0.5, 0.12, 0.32, '#d8342a'); b.position.y = 0.06; G.add(b); const lab = new TT.Screen(0.4, 0.22, 256, { bright: 1 }); lab.root.children[0].visible = false; lab.draw((g, w, h) => { g.fillStyle = '#f2c230'; g.fillRect(0, 0, w, h); g.fillStyle = '#222'; g.font = '900 34px Montserrat'; g.textAlign = 'center'; g.fillText('ALLUMETTES', w / 2, h * 0.62); }); lab.root.rotation.x = -Math.PI / 2; lab.root.position.y = 0.125; G.add(lab.root);
+    for (let i = 0; i < 6; i++) { const m = TT.box(0.02, 0.02, 0.45, '#e9d3a0'); m.position.set(-0.4 + i * 0.05, 0.02, 0.45); m.rotation.y = 0.2 * (i - 3); G.add(m); const h = TT.box(0.04, 0.04, 0.05, '#b3202a'); h.position.set(-0.4 + i * 0.05 + Math.sin(0.2 * (i - 3)) * 0.22, 0.02, 0.45 + 0.22); G.add(h); } return G; },
+  pencil() { const G = new THREE.Group(); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.2, 6), new THREE.MeshStandardMaterial({ color: '#f2c230' })); b.rotation.z = Math.PI / 2; b.position.y = 0.06; G.add(b); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.2, 6), new THREE.MeshStandardMaterial({ color: '#e9c9a0' })); tip.rotation.z = -Math.PI / 2; tip.position.set(0.7, 0.06, 0); G.add(tip); const er = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 8), new THREE.MeshStandardMaterial({ color: '#ef7fb0' })); er.rotation.z = Math.PI / 2; er.position.set(-0.66, 0.06, 0); G.add(er); G.traverse(m => { if (m.isMesh) m.castShadow = true; }); return G; },
+  table() { const G = new THREE.Group(); const top = TT.box(1.4, 0.08, 0.8, '#c99a6a'); top.position.y = 0.72; G.add(top); G.userData.legs = []; for (const [x, z] of [[-0.62, -0.32], [0.62, -0.32], [-0.62, 0.32], [0.62, 0.32]]) { const l = TT.box(0.07, 0.7, 0.07, '#b07a48'); l.position.set(x, 0.35, z); G.add(l); G.userData.legs.push(l); } return G; },
+  flatpack() { const G = new THREE.Group(); const top = TT.box(1.4, 0.08, 0.8, '#c99a6a'); top.position.y = 0.04; G.add(top); for (let i = 0; i < 4; i++) { const l = TT.box(0.7, 0.07, 0.07, '#b07a48'); l.position.set(-0.3 + i * 0.2, 0.115, 0); l.rotation.y = 0.1 * i; G.add(l); } const bx = TT.box(1.5, 0.22, 0.9, '#c8a26e'); bx.position.set(0, 0.11, 1.3); G.add(bx); return G; },
+  catalogue() { const G = new THREE.Group(); const pg = new TT.Screen(0.6, 0.85, 512, { bright: 1 }); pg.root.children[0].visible = false; pg.draw((g, w, h) => { g.fillStyle = '#f7f3e8'; g.fillRect(0, 0, w, h); g.fillStyle = '#c0392b'; g.fillRect(0, 0, w, h * 0.2); g.fillStyle = '#fff'; g.font = '900 64px Montserrat'; g.textAlign = 'center'; g.fillText('CATALOGUE', w / 2, h * 0.13); g.strokeStyle = '#333'; g.lineWidth = 6; for (let i = 0; i < 4; i++) { const x = 60 + (i % 2) * 220, y = 200 + Math.floor(i / 2) * 260; g.strokeRect(x, y, 170, 120); g.beginPath(); g.moveTo(x + 20, y + 120); g.lineTo(x + 20, y + 190); g.moveTo(x + 150, y + 120); g.lineTo(x + 150, y + 190); g.stroke(); g.fillStyle = '#c0392b'; g.font = '900 40px Montserrat'; g.fillText(['9 kr', '15 kr', '22 kr', '35 kr'][i], x + 85, y + 240); } });
+    pg.root.rotation.x = -Math.PI / 2; pg.root.position.y = 0.02; G.add(pg.root); return G; },
+  coins() { const G = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: '#f0c040', metalness: 0.4, roughness: 0.3, emissive: 0x3a2800 }); for (let k = 0; k < 5; k++) for (let i = 0; i < 4 + k * 2; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.03, 16), m); c.position.set(-0.6 + k * 0.3, 0.02 + i * 0.032, (k % 2) * 0.1); c.castShadow = true; G.add(c); } return G; },
+  bike() { const G = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: '#222' }); for (const x of [-0.5, 0.5]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.035, 8, 24), m); w.position.set(x, 0.35, 0); G.add(w); } const fr = TT.box(1.0, 0.05, 0.05, '#c0392b'); fr.position.y = 0.6; G.add(fr); const sp = TT.box(0.05, 0.5, 0.05, '#c0392b'); sp.position.set(-0.15, 0.55, 0); G.add(sp); const hb = TT.box(0.05, 0.45, 0.05, '#c0392b'); hb.position.set(0.45, 0.6, 0); hb.rotation.z = 0.2; G.add(hb); const bask = TT.box(0.35, 0.22, 0.35, '#b07a48'); bask.position.set(0.62, 0.8, 0); G.add(bask); return G; },
+  globe() { const G = new THREE.Group(); const sp = new THREE.Mesh(new THREE.SphereGeometry(1.1, 32, 24), new THREE.MeshStandardMaterial({ map: TT.globeTex ? TT.globeTex() : null, color: '#3f8fd8' })); sp.position.y = 1.4; G.add(sp); const st = TT.box(0.1, 0.4, 0.1, '#7a5230'); st.position.y = 0.2; G.add(st); G.userData.sphere = sp; for (let i = 0; i < 26; i++) { const a = i * 2.39996, y = 1 - (i / 25) * 1.6; const r = Math.sqrt(1 - y * y); const pin = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: '#f2c230' })); pin.position.set(Math.cos(a) * r * 1.12, y * 1.12, Math.sin(a) * r * 1.12); sp.add(pin); } return G; },
+};
 const MAKE = {
   town(s) {
-    s.background = TT.skyTex(); s.fog = new THREE.Fog(0xd8ecff, 140, 460); LIGHTS.town = TT.toyLights(s);
+    s.background = TT.skyTex('#5aa9f0', '#d8ecff', PAPER() ? 26 : 0); s.fog = new THREE.Fog(0xd8ecff, 140, 460); LIGHTS.town = TT.toyLights(s);
     TT.town(s, { n: 5, seed: SPEC.seed ?? 4, skip: (i, j) => i === 2 && j === 2 });
     const th = TT.townHall({ w: 26, d: 12 }); th.position.set(0, 0.2, -6); s.add(th);
     const g = TT.gate(); g.position.set(0, 0.2, 9); s.add(g); PROPS.townScreen = g.userData.screen;
@@ -34,9 +58,44 @@ const MAKE = {
     nightify(s, 'town', false);
     return { spots: { a: [0, 7.2, 0], b: [2.2, 12.5, Math.PI], c: [-2.4, 12, Math.PI * 0.8], walkA: [0, 4], walkB: [0, 13.5] }, screen: 'townScreen', center: V3(0, 0, 4) };
   },
+  farm(s) {   // ferme suédoise : maisons rouges, forêt de pins, champs, chemin de terre
+    s.background = TT.skyTex('#5aa9f0', '#e4f1fb', 26); s.fog = new THREE.Fog(0xdfeaf2, 60, 320); LIGHTS.farm = TT.toyLights(s, { dir: [0.6, 0.9, 0.5] });
+    const lawn = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ map: TT.lawnTex() })); lawn.material.map.wrapS = lawn.material.map.wrapT = THREE.RepeatWrapping; lawn.material.map.repeat.set(40, 40); lawn.rotation.x = -Math.PI / 2; lawn.receiveShadow = true; s.add(lawn);
+    const road = TT.box(3.2, 0.04, 200, '#b89a6a'); road.position.set(0, 0.02, 0); road.receiveShadow = true; s.add(road);
+    for (const [x, z, r, w] of [[-9, -6, 0, 10], [-9, 9, Math.PI / 2, 7], [10, -10, 0.2, 8]]) { const h = TT.house({ seed: x * 7 + z, wall: '#a8322a', roof: '#3a3a3a', w, d: 6.5, floors: 1 }); h.position.set(x, 0, z); h.rotation.y = r; s.add(h); }
+    for (let i = 0; i < 60; i++) { const a = i * 2.4, d = 30 + (i * 13) % 60; const t = TT.pine({ seed: i }); t.position.set(Math.cos(a) * d, 0, Math.sin(a) * d - 10); s.add(t); }
+    for (let k = 0; k < 4; k++) { const f = TT.box(16, 0.05, 10, ['#c9b45a', '#a7c35a', '#d1b866', '#8fb34f'][k]); f.position.set(k % 2 ? 16 : -18, 0.03, -26 + k * 12); f.receiveShadow = true; s.add(f); }
+    const fence = new THREE.Group(); for (let i = 0; i < 14; i++) { const p = TT.box(0.12, 0.9, 0.12, '#f1ece2'); p.position.set(-3, 0.45, -12 + i * 2); fence.add(p); } const rail = TT.box(0.06, 0.08, 26, '#f1ece2'); rail.position.set(-3, 0.7, 1); fence.add(rail); s.add(fence);
+    { const lake = new THREE.Mesh(new THREE.CircleGeometry(22, 48), new THREE.MeshStandardMaterial({ color: '#3b7fb8', roughness: 0.08, metalness: 0.6, envMapIntensity: 1 })); lake.rotation.x = -Math.PI / 2; lake.position.set(30, 0.05, -40); lake.receiveShadow = true; s.add(lake);
+      const pmrem = new THREE.PMREMGenerator(CTX.renderer); s.environment = pmrem.fromScene(new (class extends THREE.Scene { constructor() { super(); this.background = TT.skyTex('#5aa9f0', '#e4f1fb', 26); } })(), 0.02).texture; }
+    nightify(s, 'farm', false);
+    return { spots: { a: [0.6, 3, 0], b: [2.2, 4.5, -0.4], c: [-1.2, 5, 0.3], p: [1.4, 2.4, 0], walkA: [0.5, -6], walkB: [0.5, 8] }, center: V3(0, 0, 0) };
+  },
+  shop(s) {   // boutique / atelier : étagères pleines, comptoir
+    s.background = new THREE.Color(0x2a2e34); LIGHTS.shop = TT.toyLights(s, { sun: 1.6, hemi: 1.6, dir: [0.2, 1, 0.8] });
+    const r = TT.room({ w: 10, d: 8, h: 3.4, wall: '#e8d7b8', floor: '#9a6a42', windows: [3] }); s.add(r);
+    const cols = ['#c0392b', '#2f6fd1', '#f2b632', '#5cb85c', '#8e5bd1', '#e9e2d0'];
+    for (const x of [-3.2, 0, 3.2]) { const sh = TT.box(2.6, 2.6, 0.4, '#8a5a34'); sh.position.set(x, 1.3, -3.75); s.add(sh); for (let k = 0; k < 3; k++) for (let i = 0; i < 7; i++) { const b = TT.box(0.26, 0.32, 0.3, cols[(i + k + Math.round(x)) % cols.length]); b.position.set(x - 1.1 + i * 0.36, 0.55 + k * 0.8, -3.45); s.add(b); } }
+    const ct = TT.box(4, 1.0, 0.9, '#a8744a'); ct.position.set(0, 0.5, -0.6); s.add(ct);
+    nightify(s, 'shop', true);
+    return { propY: 1.0, spots: { a: [0, 0.4, 0], b: [0.9, -1.5, 0], p: [0, -0.6], walkA: [-3, 3], walkB: [-0.5, 0.8] }, center: V3(0, 0, -1) };
+  },
+  store(s) {   // grand magasin-boîte + parking
+    s.background = TT.skyTex('#4f9fe8', '#e6f2fb', 30); s.fog = new THREE.Fog(0xe0ecf6, 80, 420); LIGHTS.store = TT.toyLights(s);
+    const ground = TT.box(400, 0.02, 400, '#7f8790'); ground.position.y = -0.01; ground.receiveShadow = true; s.add(ground);
+    const bx = TT.box(60, 14, 34, '#e9e4da'); bx.position.set(0, 7, -30); s.add(bx);
+    const band = TT.box(60.2, 3, 34.2, '#f4f1ea'); band.position.set(0, 12, -30); s.add(band);
+    const sign = new TT.Screen(22, 5, 1024); sign.root.children[0].visible = false; sign.draw((g, w, h) => { g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a2d33'; g.font = `900 ${h * 0.6}px Montserrat`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(SPEC.storeName || 'MAGASIN', w / 2, h * 0.55); }); sign.root.position.set(0, 12, -12.8); s.add(sign.root);
+    const door = TT.box(10, 4.5, 0.3, '#2b3542'); door.position.set(0, 2.25, -12.9); s.add(door);
+    for (let i = 0; i < 18; i++) { const c = TT.car({ color: ['#d33a2c', '#3f7fd1', '#f2b632', '#ffffff', '#2fb5b0', '#333'][i % 6] }); c.position.set(-24 + (i % 9) * 6, 0, 4 + Math.floor(i / 9) * 9); s.add(c); }
+    for (let i = 0; i < 6; i++) { const l = TT.lamp(); l.position.set(-25 + i * 10, 0, 8.5); s.add(l); }
+    nightify(s, 'store', false);
+    return { spots: { a: [0, -4, 0], b: [2, -5, -0.3], p: [1.5, -4, 0], walkA: [-3, 6], walkB: [0, -6] }, center: V3(0, 0, -14) };
+  },
   street(s) {   // rue pavillonnaire (même ville, autre endroit)
-    s.background = TT.skyTex(); s.fog = new THREE.Fog(0xd8ecff, 120, 420); LIGHTS.street = TT.toyLights(s);
+    s.background = TT.skyTex('#5aa9f0', '#d8ecff', PAPER() ? 26 : 0); s.fog = new THREE.Fog(0xd8ecff, 120, 420); LIGHTS.street = TT.toyLights(s);
     TT.town(s, { n: 4, seed: (SPEC.seed ?? 4) + 9 });
+    { const c = TT.car({ color: '#2fb5b0' }); c.position.set(-19 + 2.6, 0, 1.2); s.add(c); }
     nightify(s, 'street', false);
     return { spots: { a: [-1.5, 0, 0], b: [1.8, 3, Math.PI], c: [2.5, -3, 0], walkA: [-1.5, -10], walkB: [-1.5, 6] }, center: V3(0, 0, 0), x0: -19 };
   },
@@ -114,29 +173,32 @@ function camFor(sh, u, t) {
   const set = SC[sh.set], sp = set.info.spots;
   const who = sh.who && CH[sh.who], tw = who ? who.root.position : set.info.center;
   const head = who ? who.headWorld() : V3(tw.x, 1.6, tw.z);
-  const yaw = who ? who.root.rotation.y : 0, fwd = V3(Math.sin(yaw), 0, Math.cos(yaw)), side = V3(Math.cos(yaw), 0, -Math.sin(yaw));
+  const yaw = who ? (who.yaw ?? who.root.rotation.y) : 0, fwd = V3(Math.sin(yaw), 0, Math.cos(yaw)), side = V3(Math.cos(yaw), 0, -Math.sin(yaw));
   const dolly = 1 - 0.1 * E.inOut(u), drift = (u - 0.5) * 0.4;
   const R = (base, dir, dist, h, off = 0) => base.clone().addScaledVector(dir, dist * dolly).add(V3(0, h, 0)).addScaledVector(side, off + drift);
   switch (sh.cam) {
     case 'aerial': { const c = set.info.center, a = -0.6 + u * 0.35, d = 70 - u * 10; return { p: V3(c.x + Math.sin(a) * d, 42 - u * 6, c.z + Math.cos(a) * d), l: c.clone().add(V3(0, 2, 0)), fov: 46 }; }
-    case 'wide': { const c = set.info.center; const big = sh.set === 'town' || sh.set === 'street' || sh.set === 'villa'; return { p: c.clone().add(V3(4 * (u - 0.5), big ? 4.5 : 2.4, big ? 22 - 3 * u : 7.5 - u)), l: c.clone().add(V3(0, big ? 2.5 : 1.3, 0)), fov: big ? 52 : 62 }; }
+    case 'wide': { const c = set.info.center; if (sh.set === 'store') return { p: V3(-6 + 6 * u, 7, 44 - 4 * u), l: V3(0, 7, -14), fov: 55 }; const big = ['town', 'street', 'villa', 'farm', 'store'].includes(sh.set); return { p: c.clone().add(V3(4 * (u - 0.5), big ? 4.5 : 2.4, big ? 22 - 3 * u : 7.5 - u)), l: c.clone().add(V3(0, big ? 2.5 : 1.3, 0)), fov: big ? 52 : 62 }; }
     case 'face': return { p: R(head, fwd, 1.9, 0.05, 0.25), l: head.clone().add(V3(0, -0.05, 0)), fov: 38 };
     case 'medium': return { p: R(head, fwd, 3.6, -0.25, 0.8), l: head.clone().add(V3(0, -0.45, 0)), fov: 44 };
     case 'low': return { p: R(tw.clone(), fwd, 3.0, 0.35, 0.6), l: head.clone().add(V3(0, 0.3, 0)), fov: 55 };
     case 'back': return { p: R(head, fwd, -3.2, 0.3, 0.6), l: head.clone().addScaledVector(fwd, 4), fov: 50 };
     case 'two': { const o = sh.with && CH[sh.with]; const m = o ? tw.clone().lerp(o.root.position, 0.5) : tw.clone(); const dir = o ? V3(o.root.position.z - tw.z, 0, tw.x - o.root.position.x).normalize() : fwd; if (dir.dot(fwd) < 0) dir.negate();
       return { p: m.clone().addScaledVector(dir, 6.5 * dolly).add(V3(drift, 1.8, 0)), l: m.clone().add(V3(0, 1.1, 0)), fov: 46 }; }
+    case 'track': { const sd = V3(Math.cos(yaw), 0, -Math.sin(yaw)); return { p: tw.clone().addScaledVector(sd, 4.2).addScaledVector(fwd, 0.8).add(V3(0, 1.3, 0)), l: tw.clone().add(V3(0, 0.9, 0)).addScaledVector(fwd, 0.6), fov: 50 }; }
     case 'gate': return { p: V3(1.3 - u * 0.5, 2.5, 15.2 - u * 1.0), l: V3(0, 3.1, 9), fov: 52 };
     case 'screen': { const s = PROPS[set.info.screen]; const p = new THREE.Vector3(); s.root.getWorldPosition(p); const n = V3(0, 0, 1).applyQuaternion(s.root.getWorldQuaternion(new THREE.Quaternion()));
       return { p: p.clone().addScaledVector(n, 4.6 * dolly).add(V3(0, -0.5, 0)), l: p, fov: 42 }; }
-    case 'object': { const o = (sh.obj === 'book' ? PROPS.bookP : PROPS[sh.obj]) || set.info.center; const from = sh.obj === 'book' ? V3(0.5, 1.0, 1.2) : sh.obj === 'throne' ? V3(1.5, 0.6, 6.5) : sh.obj === 'statue' ? V3(3.2, -0.6, 4.6) : V3(0.6, -0.6, 3.2);
+    case 'object': { const o = (sh.obj === 'book' ? PROPS.bookP : sh.obj === 'prop' ? PROPS['p_' + sh.prop].position.clone().add(V3(0, sh.prop === 'globe' ? 1.4 : sh.prop === 'table' ? 0.6 : 0.15, 0)) : PROPS[sh.obj]) || set.info.center; const from = sh.obj === 'prop' ? (sh.prop === 'globe' ? V3(1.2, 0.8, 5.8) : sh.prop === 'table' || sh.prop === 'flatpack' ? V3(1.2, 1.2, 2.8) : sh.prop === 'pencil' ? V3(0.25, 1.1, 2.5) : V3(0.3, 0.9, 1.4)) : sh.obj === 'book' ? V3(0.5, 1.0, 1.2) : sh.obj === 'throne' ? V3(1.5, 0.6, 6.5) : sh.obj === 'statue' ? V3(3.2, -0.6, 4.6) : V3(0.6, -0.6, 3.2);
       return { p: o.clone().add(from.multiplyScalar(dolly)), l: o, fov: sh.obj === 'book' ? 40 : 46 }; }
     default: return { p: R(head, fwd, 5, 0.3), l: head, fov: 50 };
   }
 }
 
 // ------------------------------------------------------------------ construction
+let CTX;
 export async function build(ctx) {
+  CTX = ctx;
   const ep = QS.get('ep'); SPEC = await (await fetch(`/${ep}/spec.json`)).json();
   // horaires : chaque plan démarre au mot « at » (n-ième occurrence), finit au plan suivant
   SH = SPEC.shots.map(s => ({ ...s, t0: s.at === 0 || s.at === undefined ? 0 : TP(s.at, s.n || 1) }));
@@ -144,7 +206,8 @@ export async function build(ctx) {
   const words = (await import('./core.js')).words(); END_T = words[words.length - 1].t1 + (SPEC.tail ?? 0.45);
   for (let i = 0; i < SH.length; i++) SH[i].t1 = i + 1 < SH.length ? SH[i + 1].t0 : END_T;
   // persos
-  for (const [id, o] of Object.entries(SPEC.cast)) { CH[id] = new Toon({ seed: id.length * 3.1, ...o }); }
+  for (const [id, o] of Object.entries(SPEC.cast)) { CH[id] = PAPER() ? new Paper({ seed: id.length * 3.1, ...o }) : new Toon({ seed: id.length * 3.1, ...o }); }
+  for (const sh of SH) if (sh.prop && !PROPS['p_' + sh.prop]) { PROPS['p_' + sh.prop] = PROPF[sh.prop](); }
   // décors utilisés
   for (const name of new Set(SH.map(s => s.set))) { const s = new THREE.Scene(); SC[name] = { scene: s, info: MAKE[name](s) }; }
 }
@@ -170,6 +233,11 @@ function place(sh, t, u) {
     else put(sh.who, sh.spot || 'a', sh.face, sh.pose);
   }
   if (sh.with) put(sh.with, sh.spot2 || 'b', sh.face2, sh.pose2);
+  for (const k of Object.keys(PROPF)) { const pr = PROPS['p_' + k]; if (pr) pr.visible = false; }
+  if (sh.prop) { const pr = PROPS['p_' + sh.prop], q = sp.p || sp.a; if (pr.parent !== s) s.add(pr); pr.visible = true; pr.position.set(q[0] + (set.info.x0 || 0), sh.propY ?? set.info.propY ?? 0, q[1]); pr.rotation.y = sh.propRot ?? 0;
+    if (pr.userData.legs) pr.userData.legs.forEach((l, k) => { const d = sh.legsOff ? clamp((t - sh.t0) / 1.2 - k * 0.15) : 0; l.position.y = 0.35 - d * 0.1; l.position.x = [-0.62, 0.62, -0.62, 0.62][k] + d * (k % 2 ? 1.2 : -1.2); l.rotation.z = d * 1.57; });
+    if (pr.userData.sphere) pr.userData.sphere.rotation.y = t * 0.5;
+    if (sh.who && sh.prop === 'bike') { const c = CH[sh.who]; pr.position.set(c.root.position.x, 0, c.root.position.z); pr.rotation.y = (c.yaw ?? 0) - Math.PI / 2; } }
 }
 
 const fmt = s => String(s ?? '');
@@ -191,7 +259,8 @@ export function frame(t, ctx) {
   const shk = sh.hit ? Math.exp(-(t - sh.t0) * 4) : 0;
   cam.position.copy(c.p).add(V3(noise1(t * 1.3, 1) * 0.03 + shk * 0.12 * Math.sin(t * 60), noise1(t * 1.1, 2) * 0.02 + shk * 0.08 * Math.sin(t * 47), 0));
   cam.up.set(0, 1, 0); cam.lookAt(c.l); cam.fov = fov; cam.near = 0.05; cam.far = 2000; cam.updateProjectionMatrix();
-  const L = LIGHTS[sh.set]; const big = sh.cam === 'aerial' || ((sh.set === 'town' || sh.set === 'street' || sh.set === 'villa') && sh.cam === 'wide');
+  if (PAPER()) { cam.updateMatrixWorld(); for (const c of [...Object.values(CH), ...CROWD]) if (c.face && c.root.visible && c.root.parent === set.scene) c.face(cam); }
+  const L = LIGHTS[sh.set]; const big = sh.cam === 'aerial' || (['town', 'street', 'villa', 'farm', 'store'].includes(sh.set) && sh.cam === 'wide');
   if (L.key) L.key.position.copy(c.p).lerp(c.l, 0.55).add(V3(0.6, 1.4, 0));
   L.aim(c.l.x, c.l.z, big ? 110 : sh.set === 'hall' ? 14 : 12);
   const G = ctx.post.grade.uniforms; G.uTime.value = t; G.uSat.value = NIGHT() ? 0.8 : 1.15; G.uCon.value = NIGHT() ? 1.12 : 1.05; G.uVig.value = NIGHT() ? 0.55 : sh.mood === 'dark' ? 0.45 : 0.25; G.uTint.value.set(...(NIGHT() ? [0.9, 0.97, 1.12] : [1.045, 1.0, 0.93])); G.uFlash.value = sh.hit ? 0.5 * Math.exp(-(t - sh.t0) * 9) : 0; G.uCA.value = shk * 2; G.uFade.value = 0; G.uBH.value.set(0, 0, 0, 0);
