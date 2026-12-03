@@ -10,6 +10,7 @@
 | p06 | A | Combien de baguettes pour faire la tour Eiffel ? (508 en hauteur, 29 M pour le poids = 2 jours de conso, 1 jour bout à bout ≈ Paris–New York A/R, 1 an = 5 A/R Terre–Lune) — ton v4 | Champ-de-Mars, Atlantique, espace, Lune |
 | p07 | B | Et si la tour Eiffel grandissait sans s'arrêter ? (× 10 au-dessus des nuages, × 30 dans le couloir des avions, × 100 Paris entre ses pieds, × 1 200 la Station spatiale ; puis elle s'écroule) — ton v4.1 | Trocadéro, ciel de Paris, orbite |
 | p08 | D | Dans cette ville, chaque mot prononcé coûte 1 € (Malo, le voisin qui chante, le maire vexé ; décret : penser coûte aussi) | ville-jouet, mairie |
+| p09 | D | Dans cette ville, interdit d'arrêter de sourire (horreur : Inès, le voisin qui compte les sourires, le maire qui a perdu le sien) | ville de nuit, mairie |
 
 Règle : une vidéo de plus sur les météorites, même dans un autre lieu, est une copie. Un autre phénomène spatial
 (Lune, trou noir…) est une parenté acceptable.

@@ -3,7 +3,7 @@
 #                                        ./make.sh pNN full    (rendu complet + son + sous-titres + encodage + contrôles)
 set -e; EP=$1; MODE=${2:-sheet}; cd "$(dirname "$0")"
 [ -f $EP/episode.js ] || echo "export * from '../engine/story.js';" > $EP/episode.js
-if [ ! -f $EP/words.json ] || [ $EP/script.txt -nt $EP/words.json ]; then python3 tts.py $EP/script.txt $EP fr-BE-GerardNeural +25% | tail -1; fi
+if [ ! -f $EP/words.json ] || [ $EP/script.txt -nt $EP/words.json ]; then python3 tts.py $EP/script.txt $EP $(python3 -c "import json;d=json.load(open('$EP/spec.json'));print(d.get('voice','fr-BE-GerardNeural'),d.get('rate','+25%'))") | tail -1; fi
 EP=$EP node render.mjs $EP/x meta 1 2>&1 | grep -E "INIT ERR|PAGEERR|init failed|meta written" || true
 python3 - "$EP" <<'PY'
 import json,sys; ep=sys.argv[1]; m=json.load(open(ep+'/meta.json')); e=m['K']['end']; s=m['shots']

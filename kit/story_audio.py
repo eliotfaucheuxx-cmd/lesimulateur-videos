@@ -171,25 +171,50 @@ def jet(dur, g=0.12):
 # ---------------- SCORE générique (la mineur, 116 bpm) piloté par pNN/meta.json (plans) et pNN/spec.json
 SPEC = json.load(open(EP + '/spec.json')); META = json.load(open(EP + '/meta.json'))
 SHOTS = [(float(s[0]), sp) for s, sp in zip(META['shots'], SPEC['shots'])]
-D = [[33, 40, 45, 48], [29, 36, 41, 45], [31, 38, 43, 47], [28, 35, 40, 44]]
 hits = [t for t, sp in SHOTS if sp.get('hit')]
 t_mid = SHOTS[len(SHOTS) // 3][0]; t_rev = hits[0] if hits else SHOTS[2 * len(SHOTS) // 3][0]; t_last = SHOTS[-1][0]
-add(music, hit(0.55), 0.0); add(sfx, whoosh(0.5, 0.3), 0.0); add(sfx, whoosh(0.5, 0.22)[::-1].copy(), END - 0.55)
-add(music, pad([45, 52, 57, 60], t_mid + 0.5, 900, 0.11), 0.0)
-add(music, pad([41, 48, 53, 57], t_rev - t_mid + 0.5, 700, 0.12), t_mid)
-add(music, pad([40, 47, 52, 56], END - t_rev, 1100, 0.12), t_rev)
-pulse(0.3, t_mid, 108, 33, D, 0.05)
-pulse(t_mid, t_rev, 112, 33, D, 0.055)
-pulse(t_rev + 0.8, t_last - 0.2, 118, 33, D, 0.065)
-for k in range(8): add(music, piano([69, 72, 76, 72, 69, 64, 67, 69][k], 2.2, 0.045), 0.5 + k * 0.75)
-for i, (t, sp) in enumerate(SHOTS):
-    if i == 0: continue
-    add(sfx, whoosh(0.28, 0.12), t - 0.12)
-    if sp.get('slam'): add(sfx, pop(0.28), t + 0.05)
-    if sp.get('hit'): add(music, hit(0.75), t); add(sfx, boom(0.9), t, 0.8); add(sfx, sub(30, 1.8, 0.5, 0.02, 1.4), t, 0.5)
-    if sp.get('set') == 'town' and sp.get('cam') in ('aerial', 'wide'): add(amb, city(max(0.5, SHOTS[i + 1][0] - t if i + 1 < len(SHOTS) else END - t), 0.06), t)
-add(music, riser(1.6, 120, 4200, 0.2), t_last - 1.5)
-add(music, hit(0.7), t_last); add(sfx, boom(0.8), t_last, 0.7)
+def musicbox(m, g=0.06):
+    n = int(1.8 * SR); t = t_(n); f = 440 * 2 ** ((m - 69) / 12)
+    x = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 3.01 * t) + 0.2 * np.sin(2 * np.pi * f * 4.2 * t)) * np.exp(-t / 0.5)
+    return x * g * (1 + 0.004 * np.sin(2 * np.pi * 5 * t))
+def drone(dur, f=55, g=0.2):
+    n = int(dur * SR); t = t_(n); x = sum(np.sin(2 * np.pi * f * k * t + k) / k for k in (1, 1.5, 2.01, 3.02)) + 0.4 * lp(rng.uniform(-1, 1, n), 200)
+    return lp(x, 600) * fade_seg(n, 1.0, 1.0) * g * (0.8 + 0.2 * np.sin(2 * np.pi * 0.13 * t))
+if SPEC.get('mood') == 'horror':
+    add(music, hit(0.6), 0.0); add(sfx, whoosh(0.5, 0.3), 0.0); add(sfx, whoosh(0.5, 0.22)[::-1].copy(), END - 0.55)
+    add(music, drone(END, 49, 0.16), 0.0); add(music, drone(END - t_rev, 46.2, 0.14), t_rev)
+    mel = [76, 79, 83, 81, 79, 76, 74, 76, 71, 74, 76, 74]
+    k = 0; tt = 0.3
+    while tt < t_rev - 0.5: add(music, musicbox(mel[k % len(mel)], 0.05), tt); k += 1; tt += 0.42
+    tt = t_rev + 0.6
+    while tt < END - 1.0: add(music, musicbox(mel[k % len(mel)] - 1, 0.045), tt); k += 1; tt += 0.55
+    tt = t_mid
+    while tt < END - 0.8: add(sfx, heart(), tt, 0.6 + 0.4 * (tt - t_mid) / (END - t_mid)); tt += max(0.45, 0.95 - 0.5 * (tt - t_mid) / (END - t_mid))
+    for i, (t, sp) in enumerate(SHOTS):
+        if i == 0: continue
+        add(sfx, whoosh(0.28, 0.1), t - 0.12)
+        if sp.get('hit'): add(music, hit(0.85), t); add(sfx, boom(0.9), t, 0.8); add(sfx, glass(1.2, 120, 0.25), t)
+        if sp.get('siren'): add(sfx, alarm(1.6, 0.08), t)
+    add(music, riser(1.6, 120, 4200, 0.2), t_last - 1.5); add(music, hit(0.75), t_last)
+else:
+    D = [[33, 40, 45, 48], [29, 36, 41, 45], [31, 38, 43, 47], [28, 35, 40, 44]]
+    add(music, hit(0.55), 0.0); add(sfx, whoosh(0.5, 0.3), 0.0); add(sfx, whoosh(0.5, 0.22)[::-1].copy(), END - 0.55)
+    add(music, pad([45, 52, 57, 60], t_mid + 0.5, 900, 0.11), 0.0)
+    add(music, pad([41, 48, 53, 57], t_rev - t_mid + 0.5, 700, 0.12), t_mid)
+    add(music, pad([40, 47, 52, 56], END - t_rev, 1100, 0.12), t_rev)
+    pulse(0.3, t_mid, 108, 33, D, 0.05)
+    pulse(t_mid, t_rev, 112, 33, D, 0.055)
+    pulse(t_rev + 0.8, t_last - 0.2, 118, 33, D, 0.065)
+    for k in range(8): add(music, piano([69, 72, 76, 72, 69, 64, 67, 69][k], 2.2, 0.045), 0.5 + k * 0.75)
+    for i, (t, sp) in enumerate(SHOTS):
+        if i == 0: continue
+        add(sfx, whoosh(0.28, 0.12), t - 0.12)
+        if sp.get('slam'): add(sfx, pop(0.28), t + 0.05)
+        if sp.get('hit'): add(music, hit(0.75), t); add(sfx, boom(0.9), t, 0.8); add(sfx, sub(30, 1.8, 0.5, 0.02, 1.4), t, 0.5)
+        if sp.get('set') == 'town' and sp.get('cam') in ('aerial', 'wide'): add(amb, city(max(0.5, SHOTS[i + 1][0] - t if i + 1 < len(SHOTS) else END - t), 0.06), t)
+    add(music, riser(1.6, 120, 4200, 0.2), t_last - 1.5)
+    add(music, hit(0.7), t_last); add(sfx, boom(0.8), t_last, 0.7)
+
 
 # ---------------- voice + ducking
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', EP + '/voice.mp3', '-ar', str(SR), '-ac', '1', EP + '/voice.wav'], check=True)

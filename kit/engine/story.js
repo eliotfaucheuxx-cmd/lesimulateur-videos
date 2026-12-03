@@ -11,6 +11,18 @@ let SPEC, SH = [], END_T = 60, SC = {}, CH = {}, LIGHTS = {}, PROPS = {}, CROWD 
 export const END = () => END_T;
 
 // ------------------------------------------------------------------ décors (une scène par lieu ; construits seulement s'ils servent)
+const NIGHT = () => SPEC.mood === 'horror';
+function nightify(s, name, interior) {
+  if (!NIGHT()) return;
+  const L = LIGHTS[name];
+  L.key = new THREE.PointLight(0xffd2a0, interior ? 14 : 22, 14, 1.4); s.add(L.key);
+  if (interior) { L.sun.intensity *= 0.45; L.hemi.intensity *= 0.35; L.sun.color.set(0xffc890); }
+  else { s.background = TT.skyTex('#03050c', '#182038'); if (s.fog) { s.fog.color.set(0x0c1222); s.fog.near = 40; s.fog.far = 220; }
+    L.sun.intensity = 0.9; L.sun.color.set(0x8fa8ff); L.hemi.intensity = 0.45; L.hemi.color.set(0x34406a); L.hemi.groundColor.set(0x101418);
+    s.traverse(m => { if (m.isMesh && m.material && m.material.emissive && m.material.color && m.material.color.getHex() === 0xfff6cf) { m.material.emissiveIntensity = 3; } });
+    for (const [x, z] of [[-4, 11], [4, 11], [0, 16]]) { const pl = new THREE.PointLight(0xffb36b, 30, 18, 1.6); pl.position.set(x, 4, z); s.add(pl); }
+    const moon = new THREE.Mesh(new THREE.SphereGeometry(8, 24, 16), new THREE.MeshBasicMaterial({ color: 0xf2f0e6 })); moon.position.set(-60, 90, -200); s.add(moon); }
+}
 const MAKE = {
   town(s) {
     s.background = TT.skyTex(); s.fog = new THREE.Fog(0xd8ecff, 140, 460); LIGHTS.town = TT.toyLights(s);
@@ -19,11 +31,13 @@ const MAKE = {
     const g = TT.gate(); g.position.set(0, 0.2, 9); s.add(g); PROPS.townScreen = g.userData.screen;
     for (const x of [-9, 9]) { const t = TT.tree({ seed: 7 + x }); t.position.set(x, 0.2, 10); s.add(t); }
     CROWD.push(...extras(s, 16, SPEC.seed ?? 3, (i, r) => { const a = r() * 6.28, d = 4 + r() * 6, sx = i % 2 ? 1 : -1; return [sx * (3.5 + r() * 7), 6 + r() * 8, r() * 6.28, ['stand', 'talk', 'phone', 'stand'][i % 4]]; }));
+    nightify(s, 'town', false);
     return { spots: { a: [0, 7.2, 0], b: [2.2, 12.5, Math.PI], c: [-2.4, 12, Math.PI * 0.8], walkA: [0, 4], walkB: [0, 13.5] }, screen: 'townScreen', center: V3(0, 0, 4) };
   },
   street(s) {   // rue pavillonnaire (même ville, autre endroit)
     s.background = TT.skyTex(); s.fog = new THREE.Fog(0xd8ecff, 120, 420); LIGHTS.street = TT.toyLights(s);
     TT.town(s, { n: 4, seed: (SPEC.seed ?? 4) + 9 });
+    nightify(s, 'street', false);
     return { spots: { a: [-1.5, 0, 0], b: [1.8, 3, Math.PI], c: [2.5, -3, 0], walkA: [-1.5, -10], walkB: [-1.5, 6] }, center: V3(0, 0, 0), x0: -19 };
   },
   home(s) {
@@ -34,6 +48,7 @@ const MAKE = {
     const tb = TT.desk({ col: '#7b6a55' }); tb.scale.set(0.6, 1, 0.8); tb.position.set(1.4, 0, -1.6); s.add(tb);
     const ck = TT.wallClock(); ck.position.set(-0.6, 2.2, -2.45); ck.scale.setScalar(0.7); s.add(ck); PROPS.homeClock = ck;
     const tv = new TT.Screen(1.2, 0.7); tv.root.position.set(2.95, 1.6, -0.3); tv.root.rotation.y = -Math.PI / 2; s.add(tv.root); PROPS.homeScreen = tv;
+    nightify(s, 'home', true);
     return { spots: { a: [0, -0.3, 0], b: [1.2, 0.6, -0.6], walkA: [-1.5, 1.5], walkB: [0.5, -0.5] }, screen: 'homeScreen', center: V3(0, 0, -0.5) };
   },
   villa(s) {
@@ -42,6 +57,7 @@ const MAKE = {
     const v = TT.villa(); v.position.set(0, 0, -8); s.add(v);
     const c = TT.car({ color: '#f2c230' }); c.position.set(-13, 0, 2); c.rotation.y = 0.4; s.add(c);
     for (let i = 0; i < 8; i++) { const t = TT.tree({ seed: 30 + i }); t.position.set(-24 + i * 7, 0, -22 + (i % 2) * 3); s.add(t); }
+    nightify(s, 'villa', false);
     return { spots: { a: [3, 3.5, 0.3], b: [-2, 4.5, -0.4], walkA: [-6, 6], walkB: [4, 4] }, center: V3(0, 0, -2) };
   },
   office(s) {
@@ -55,6 +71,7 @@ const MAKE = {
     }
     CROWD.push(...extras(s, 4, 21, (i) => [[-3, -1.45], [3, -1.45], [-3, 1.75], [3, 1.75]][i].concat([Math.PI, 'type']), { hmin: 1.6, hmax: 1.8 }));
     for (const e of CROWD.slice(-4)) e.root.rotation.y = Math.PI;
+    nightify(s, 'office', true);
     return { spots: { a: [0, -1.2, 0], b: [1.4, 0.2, -0.5], walkA: [-4, 3], walkB: [0, -0.5] }, screen: 'officeScreen', center: V3(0, 0, -1) };
   },
   hall(s) {   // intérieur de la mairie : statue dorée, trône, portraits, écran, pupitre
@@ -86,6 +103,7 @@ const MAKE = {
     // pupitre + registre / décret
     const lec = TT.box(1.0, 1.1, 0.7, '#6b4428'); lec.position.set(3.6, 0.55, -2.2); s.add(lec);
     const page = new TT.Screen(0.9, 0.6, 512, { bright: 1 }); page.root.children[0].visible = false; page.root.rotation.x = -Math.PI / 2 + 0.35; page.root.position.set(3.6, 1.16, -2.15); s.add(page.root); PROPS.book = page; PROPS.bookP = V3(3.6, 1.15, -2.15);
+    nightify(s, 'hall', true);
     return { spots: { a: [1.2, 1.0, Math.PI], b: [0, -5.25, 0], c: [-2, 2, Math.PI * 0.9], lect: [3.6, -1.3, Math.PI], walkA: [0, 6], walkB: [0.8, 0.5] }, screen: 'hallScreen', center: V3(0, 0, -2) };
   },
 };
@@ -174,10 +192,11 @@ export function frame(t, ctx) {
   cam.position.copy(c.p).add(V3(noise1(t * 1.3, 1) * 0.03 + shk * 0.12 * Math.sin(t * 60), noise1(t * 1.1, 2) * 0.02 + shk * 0.08 * Math.sin(t * 47), 0));
   cam.up.set(0, 1, 0); cam.lookAt(c.l); cam.fov = fov; cam.near = 0.05; cam.far = 2000; cam.updateProjectionMatrix();
   const L = LIGHTS[sh.set]; const big = sh.cam === 'aerial' || ((sh.set === 'town' || sh.set === 'street' || sh.set === 'villa') && sh.cam === 'wide');
+  if (L.key) L.key.position.copy(c.p).lerp(c.l, 0.55).add(V3(0.6, 1.4, 0));
   L.aim(c.l.x, c.l.z, big ? 110 : sh.set === 'hall' ? 14 : 12);
-  const G = ctx.post.grade.uniforms; G.uTime.value = t; G.uSat.value = 1.15; G.uCon.value = 1.05; G.uVig.value = sh.mood === 'dark' ? 0.45 : 0.25; G.uFlash.value = sh.hit ? 0.5 * Math.exp(-(t - sh.t0) * 9) : 0; G.uCA.value = shk * 2; G.uFade.value = 0; G.uBH.value.set(0, 0, 0, 0);
+  const G = ctx.post.grade.uniforms; G.uTime.value = t; G.uSat.value = NIGHT() ? 0.8 : 1.15; G.uCon.value = NIGHT() ? 1.12 : 1.05; G.uVig.value = NIGHT() ? 0.55 : sh.mood === 'dark' ? 0.45 : 0.25; G.uTint.value.set(...(NIGHT() ? [0.9, 0.97, 1.12] : [1.045, 1.0, 0.93])); G.uFlash.value = sh.hit ? 0.5 * Math.exp(-(t - sh.t0) * 9) : 0; G.uCA.value = shk * 2; G.uFade.value = 0; G.uBH.value.set(0, 0, 0, 0);
   ctx.post.bloom.strength = 0.25; ctx.post.bloom.threshold = 1.2;
-  ctx.renderer.toneMappingExposure = sh.mood === 'dark' ? 0.6 : 0.75;
+  ctx.renderer.toneMappingExposure = NIGHT() ? 0.85 : sh.mood === 'dark' ? 0.6 : 0.75;
 }
 
 export function hud(t, g, ctx) {

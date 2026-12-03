@@ -24,7 +24,7 @@ export const POSES = {
 };
 
 // ---------------------------------------------------------------- textures de visage (toile 256, face avant de la tête)
-export const FACES = ['smile', 'neutral', 'sad', 'shock', 'angry', 'smug', 'worried', 'grin', 'sleep'];
+export const FACES = ['creepy', 'smile', 'neutral', 'sad', 'shock', 'angry', 'smug', 'worried', 'grin', 'sleep'];
 export function faceCanvas(skin, kind, o = {}) {
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
   g.fillStyle = skin; g.fillRect(0, 0, 256, 256);
@@ -35,6 +35,7 @@ export function faceCanvas(skin, kind, o = {}) {
   const ex = 86, ey = 118;
   if (kind === 'sleep') { g.beginPath(); g.arc(ex, ey, 16, 0.2, 2.9); g.stroke(); g.beginPath(); g.arc(256 - ex, ey, 16, 0.2, 2.9); g.stroke(); }
   else if (kind === 'shock') { eye(ex, ey - 4, 1.15, 1.25); eye(256 - ex, ey - 4, 1.15, 1.25); }
+  else if (kind === 'creepy') { eye(ex, ey - 8, 1.3, 1.1); eye(256 - ex, ey - 8, 1.3, 1.1); }
   else if (kind === 'smug') { eye(ex, ey + 4, 1, 0.55); eye(256 - ex, ey + 4, 1, 0.55); }
   else { eye(ex, ey); eye(256 - ex, ey); }
   const by = 76;
@@ -47,6 +48,7 @@ export function faceCanvas(skin, kind, o = {}) {
   const my = 182;
   g.strokeStyle = ink; g.lineWidth = 9;
   if (kind === 'smile') { g.beginPath(); g.arc(128, my - 28, 34, 0.45, 2.7); g.stroke(); }
+  else if (kind === 'creepy') { g.fillStyle = ink; g.beginPath(); g.arc(128, my - 46, 70, 0.2, 2.94); g.closePath(); g.fill(); g.fillStyle = '#f4f0e0'; for (let k = 0; k < 8; k++) g.fillRect(78 + k * 13, my - 30, 9, 16); }
   else if (kind === 'grin') { g.fillStyle = ink; g.beginPath(); g.arc(128, my - 16, 40, 0.15, 2.99); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.fillRect(96, my - 14, 64, 12); }
   else if (kind === 'neutral' || kind === 'sleep') { g.beginPath(); g.moveTo(104, my); g.lineTo(152, my); g.stroke(); }
   else if (kind === 'sad') { g.beginPath(); g.arc(128, my + 26, 30, 3.6, 5.82); g.stroke(); }

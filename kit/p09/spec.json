@@ -1,0 +1,323 @@
+{
+ "title": "Dans cette ville, interdit d'arrêter de sourire",
+ "tag": "DANS CETTE VILLE",
+ "seed": 6,
+ "mood": "horror",
+ "voice": "fr-CA-ThierryNeural",
+ "rate": "+35%",
+ "cast": {
+  "ines": {
+   "h": 1.68,
+   "hairStyle": "long",
+   "hair": "#1c1c1c",
+   "shirt": "#9c2f3a",
+   "skin": "#eec09a",
+   "pants": "#2c3446",
+   "face": "creepy",
+   "blush": true
+  },
+  "voisin": {
+   "h": 1.9,
+   "hairStyle": "short",
+   "hair": "#4b3020",
+   "shirt": "#2a2d33",
+   "sleeve": "#2a2d33",
+   "outfit": "suit",
+   "tie": "#111111",
+   "pants": "#1a1c20",
+   "skin": "#d9a27a",
+   "face": "neutral",
+   "glasses": true
+  },
+  "boss": {
+   "h": 1.7,
+   "hairStyle": "bald",
+   "outfit": "sash",
+   "shirt": "#1f2440",
+   "sleeve": "#1f2440",
+   "pants": "#1f2440",
+   "skin": "#c9b8a8",
+   "face": "neutral"
+  }
+ },
+ "shots": [
+  {
+   "at": 0,
+   "set": "town",
+   "cam": "gate",
+   "who": "ines",
+   "walk": true,
+   "face": "creepy",
+   "screen": [
+    "SOURIS",
+    ":)",
+    "r"
+   ],
+   "slam": "SOURIS."
+  },
+  {
+   "at": "Plus d'une minute",
+   "set": "town",
+   "cam": "face",
+   "who": "ines",
+   "face": "creepy",
+   "slam": "1 MINUTE",
+   "slamCol": "r"
+  },
+  {
+   "at": "Sur chaque place",
+   "set": "town",
+   "cam": "aerial",
+   "crowd": "stand"
+  },
+  {
+   "at": "Quatre-vingt-dix-neuf",
+   "set": "town",
+   "cam": "screen",
+   "screen": [
+    "SOURIRE",
+    "99 %"
+   ]
+  },
+  {
+   "at": "Moins de cinquante",
+   "set": "town",
+   "cam": "screen",
+   "screen": [
+    "SOURIRE",
+    "48 %",
+    "r"
+   ],
+   "siren": true,
+   "slam": "SIRÈNE",
+   "slamCol": "r"
+  },
+  {
+   "at": "Elle, c'est Inès",
+   "set": "street",
+   "cam": "low",
+   "who": "ines",
+   "walk": true,
+   "face": "creepy",
+   "slam": "INÈS",
+   "slamCol": "w"
+  },
+  {
+   "at": "des crampes",
+   "set": "street",
+   "cam": "face",
+   "who": "ines",
+   "face": "grin",
+   "pose": "stand"
+  },
+  {
+   "at": "en mangeant",
+   "set": "home",
+   "cam": "medium",
+   "who": "ines",
+   "pose": "type",
+   "face": "creepy"
+  },
+  {
+   "at": "même en dormant",
+   "set": "home",
+   "cam": "face",
+   "who": "ines",
+   "pose": "stand",
+   "face": "creepy",
+   "slam": "MÊME EN|DORMANT",
+   "slamCol": "w"
+  },
+  {
+   "at": "Ses yeux",
+   "set": "home",
+   "cam": "face",
+   "who": "ines",
+   "face": "sad",
+   "pose": "stand",
+   "slam": "SES YEUX…",
+   "slamCol": "r"
+  },
+  {
+   "at": "Son voisin",
+   "set": "street",
+   "cam": "medium",
+   "who": "voisin",
+   "pose": "armsCross",
+   "face": "neutral"
+  },
+  {
+   "at": "Et pourtant",
+   "set": "street",
+   "cam": "face",
+   "who": "voisin",
+   "face": "neutral",
+   "pose": "stand"
+  },
+  {
+   "at": "Chaque nuit",
+   "set": "street",
+   "cam": "low",
+   "who": "voisin",
+   "pose": "stand",
+   "face": "neutral"
+  },
+  {
+   "at": "Mais personne",
+   "set": "town",
+   "cam": "aerial",
+   "slam": "POURQUOI ?",
+   "slamCol": "w"
+  },
+  {
+   "at": "Une nuit",
+   "set": "town",
+   "cam": "back",
+   "who": "ines",
+   "walk": true,
+   "face": "worried"
+  },
+  {
+   "at": "jusqu'à la mairie",
+   "set": "town",
+   "cam": "wide",
+   "who": "voisin",
+   "walk": true,
+   "face": "neutral"
+  },
+  {
+   "at": "Les portes",
+   "set": "hall",
+   "cam": "wide",
+   "who": "ines",
+   "walk": true,
+   "face": "worried"
+  },
+  {
+   "at": "Dans le hall",
+   "set": "hall",
+   "cam": "object",
+   "obj": "statue",
+   "slam": "SOURIRE|IMMENSE"
+  },
+  {
+   "at": "avec un sourire",
+   "set": "hall",
+   "cam": "face",
+   "who": "ines",
+   "face": "shock",
+   "pose": "shock"
+  },
+  {
+   "at": "Sur un pupitre",
+   "set": "hall",
+   "cam": "object",
+   "obj": "book",
+   "book": [
+    "REGISTRE",
+    "DES SOURIRES"
+   ]
+  },
+  {
+   "at": "Inès l'ouvre",
+   "set": "hall",
+   "cam": "medium",
+   "who": "ines",
+   "spot": "lect",
+   "pose": "readBook",
+   "face": "worried"
+  },
+  {
+   "at": "Il y a cent",
+   "set": "hall",
+   "cam": "object",
+   "obj": "book",
+   "book": [
+    "IL Y A 100 ANS",
+    "LE MAIRE A PERDU",
+    "SON SOURIRE"
+   ],
+   "slam": "100 ANS",
+   "slamCol": "w"
+  },
+  {
+   "at": "Alors il a décidé",
+   "set": "hall",
+   "cam": "medium",
+   "who": "boss",
+   "spot": "b",
+   "pose": "sitThrone",
+   "face": "neutral",
+   "hit": true
+  },
+  {
+   "at": "Chaque sourire de",
+   "set": "hall",
+   "cam": "object",
+   "obj": "portrait",
+   "slam": "SON PORTRAIT"
+  },
+  {
+   "at": "Et le voisin",
+   "set": "hall",
+   "cam": "face",
+   "who": "voisin",
+   "face": "smug",
+   "pose": "stand"
+  },
+  {
+   "at": "Il compte",
+   "set": "hall",
+   "cam": "medium",
+   "who": "voisin",
+   "pose": "sign",
+   "face": "neutral",
+   "slam": "IL COMPTE"
+  },
+  {
+   "at": "Inès recule",
+   "set": "hall",
+   "cam": "face",
+   "who": "ines",
+   "spot": "lect",
+   "face": "shock"
+  },
+  {
+   "at": "Mais sur l'écran",
+   "set": "hall",
+   "cam": "screen",
+   "screen": [
+    "INÈS",
+    "",
+    "r"
+   ]
+  },
+  {
+   "at": "Sourire : zéro",
+   "set": "town",
+   "cam": "screen",
+   "screen": [
+    "INÈS",
+    "0 %",
+    "r"
+   ],
+   "siren": true,
+   "hit": true,
+   "slam": "0 %",
+   "slamCol": "r"
+  },
+  {
+   "at": "Et toi",
+   "set": "town",
+   "cam": "gate",
+   "who": "ines",
+   "walk": true,
+   "face": "creepy",
+   "screen": [
+    "SOURIS",
+    ":)",
+    "r"
+   ]
+  }
+ ]
+}

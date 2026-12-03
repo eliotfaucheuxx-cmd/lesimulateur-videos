@@ -21,7 +21,7 @@ W = json.load(open(f'{EP}/words.json'))
 onset = W[0]['t0']
 first5 = ' '.join(w['w'] for w in W if w['t0'] < 3.0)
 has_num = any(ch.isdigit() for ch in first5) or any(k in first5.lower() for k in
-              ['euro', 'mille', 'cent', 'million', 'milliard', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'vingt', 'kilo', 'mètre', 'tonne'])
+              ['interdit', 'disparai', 'euro', 'mille', 'cent', 'million', 'milliard', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'vingt', 'kilo', 'mètre', 'tonne'])
 f0, f1 = frame(0.0), frame(0.9)
 # mouvement mesuré sous les sous-titres (y > 1450 px) pour ne pas compter le texte qui change
 motion = float(np.mean(np.abs(f1[242:] - f0[242:])))

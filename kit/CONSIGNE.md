@@ -3,6 +3,12 @@
 ÉCONOMIE D'ABORD (forfait de l'utilisateur) : ne lis aucun fichier du moteur sauf en cas d'erreur, commandes silencieuses,
 UNE seule image regardée (la planche), pas de recherche web, pas de sous-agent, 1 tour de correction maximum.
 
+## Ton : HORREUR loufoque (choix de l'utilisateur, 03/12) — modèle kit/p09/
+- spec.json : "mood": "horror" (ville de nuit, lune, réverbères, musique boîte à musique + battements de cœur),
+  "voice": "fr-CA-ThierryNeural", "rate": "+35%" (voix choisie par l'utilisateur). Visage "creepy" (sourire trop grand).
+- Angoissant mais jamais violent ni sanglant : disparitions, regards, objets qui bougent, règles qui se retournent.
+- Champ de plan "siren": true = sirène.
+
 ## Histoire (demande du 03/12 : « plus loufoque », budget plus large pour l'écriture)
 - Avant d'écrire : trouver 5 règles absurdes, garder la PLUS loufoque (celle qui fait dire « attends… quoi ? »).
 - Le script contient au moins 3 gags absurdes concrets (objet, animal, métier, situation du quotidien qui déraille) et un
@@ -23,7 +29,7 @@ UNE seule image regardée (la planche), pas de recherche web, pas de sous-agent,
 3. NN = plus grand pNN du dépôt + 1. Choisir une règle absurde neuve (idées : plus tu souris, plus tu es payé ; chaque mensonge
    te vieillit d'un an ; ton loyer dépend de tes abonnés ; la gravité dépend de ton salaire ; interdit de marcher à moins de
    5 km/h ; 1 h de sommeil rendue chaque nuit à la mairie ; ta note de voisin décide de ta maison…).
-4. Écrire dans kit/pNN/ (modèle : kit/p08/, à lire) :
+4. Écrire dans kit/pNN/ (modèle : kit/p09/, à lire) :
    - script.txt : 200–215 mots, phrases courtes, structure : (1) « Dans cette ville, [règle avec un chiffre]. » (2) deux exemples
      chiffrés opposés (3) le héros (prénom) et son quotidien pénible face à un voisin avantagé (4) « Mais personne ne sait
      vraiment… » (5) enquête dans la mairie : statue, registre (6) révélation : le chef a inventé la règle pour en profiter
