@@ -1,0 +1,3 @@
+{"merge": [[["mille", "deux", "cents", "euros"], "1 200 €"], [["un", "euro."], "1 €."], [["un", "euro,"], "1 €,"], [["trois", "euros."], "3 €."], [["vingt", "ans,"], "20 ans,"]],
+ "hl": ["euro", "euro.", "euro,", "malo", "malo.", "riches", "pauvres", "voisin", "mairie.", "or", "registre.", "gratuit.", "taxe.", "poche.", "décret.", "penser"],
+ "fs": 92, "ol": 8, "mv": 600, "maxw": 3, "maxc": 14, "font": "Montserrat Black", "bold": 0, "sh": 4, "sp": 1, "upper": true, "karaoke": true}

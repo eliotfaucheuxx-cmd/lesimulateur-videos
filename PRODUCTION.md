@@ -1,3 +1,5 @@
+> DEPUIS LE 03/12 : suivre kit/CONSIGNE.md (gabarit « Dans cette ville », 1 vidéo tous les 2 jours, session neuve). Ce fichier n'est plus que l'historique.
+
 # Le Simulateur — consigne de production quotidienne
 
 Tout se passe dans UNE seule conversation Claude (celle où l'utilisateur a mis en place la chaîne).

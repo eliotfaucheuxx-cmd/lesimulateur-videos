@@ -1,0 +1,358 @@
+{
+ "title": "Dans cette ville, chaque mot coûte 1 €",
+ "tag": "DANS CETTE VILLE",
+ "seed": 4,
+ "cast": {
+  "malo": {
+   "h": 1.78,
+   "hairStyle": "spiky",
+   "hair": "#2a1d15",
+   "shirt": "#3f7fd1",
+   "outfit": "apron",
+   "apron": "#6b5038",
+   "skin": "#d9a27a",
+   "pants": "#2c3446",
+   "face": "neutral"
+  },
+  "voisin": {
+   "h": 1.8,
+   "hairStyle": "short",
+   "hair": "#c99a4e",
+   "shirt": "#e9dfc8",
+   "sleeve": "#e9dfc8",
+   "outfit": "suit",
+   "tie": "#2f6fd1",
+   "pants": "#e9dfc8",
+   "glasses": true,
+   "skin": "#f6d3b3",
+   "face": "grin"
+  },
+  "boss": {
+   "h": 1.6,
+   "hairStyle": "bald",
+   "outfit": "sash",
+   "shirt": "#1f2440",
+   "sleeve": "#1f2440",
+   "pants": "#1f2440",
+   "mustache": true,
+   "skin": "#eec09a",
+   "wide": 1.2,
+   "face": "smug"
+  }
+ },
+ "shots": [
+  {
+   "at": 0,
+   "set": "town",
+   "cam": "gate",
+   "who": "malo",
+   "walk": true,
+   "face": "worried",
+   "screen": [
+    "CHAQUE MOT",
+    "-1 €",
+    "r"
+   ],
+   "slam": "1 MOT = 1 €"
+  },
+  {
+   "at": "Dire bonjour",
+   "set": "town",
+   "cam": "face",
+   "who": "malo",
+   "face": "smile",
+   "pose": "talk",
+   "slam": "BONJOUR : 1 €"
+  },
+  {
+   "at": "Dire je t'aime",
+   "set": "town",
+   "cam": "screen",
+   "screen": [
+    "JE T'AIME",
+    "-3 €",
+    "r"
+   ],
+   "slam": "3 €"
+  },
+  {
+   "at": "Les riches",
+   "set": "villa",
+   "cam": "medium",
+   "who": "voisin",
+   "pose": "talk",
+   "face": "grin",
+   "slam": "LES RICHES|PARLENT",
+   "slamCol": "w"
+  },
+  {
+   "at": "Les pauvres",
+   "set": "street",
+   "cam": "medium",
+   "who": "malo",
+   "pose": "sad",
+   "face": "sad"
+  },
+  {
+   "at": "Même pas merci",
+   "set": "street",
+   "cam": "face",
+   "who": "malo",
+   "face": "sad",
+   "pose": "sad",
+   "slam": "MÊME PAS|MERCI",
+   "slamCol": "w"
+  },
+  {
+   "at": "Chaque phrase",
+   "set": "town",
+   "cam": "screen",
+   "screen": [
+    "-12 €",
+    "PRÉLEVÉ",
+    "r"
+   ]
+  },
+  {
+   "at": "Lui, c'est Malo",
+   "set": "street",
+   "cam": "low",
+   "who": "malo",
+   "walk": true,
+   "face": "neutral",
+   "slam": "MALO",
+   "slamCol": "w"
+  },
+  {
+   "at": "Malo répare",
+   "set": "office",
+   "cam": "medium",
+   "who": "malo",
+   "pose": "scrub",
+   "face": "neutral"
+  },
+  {
+   "at": "mille deux cents",
+   "set": "office",
+   "cam": "screen",
+   "screen": [
+    "1 200 €",
+    "PAR MOIS"
+   ]
+  },
+  {
+   "at": "Le soir",
+   "set": "home",
+   "cam": "wide",
+   "who": "malo",
+   "pose": "sad",
+   "face": "sad",
+   "mood": "dark"
+  },
+  {
+   "at": "appeler sa mère",
+   "set": "home",
+   "cam": "face",
+   "who": "malo",
+   "pose": "phone",
+   "face": "worried",
+   "mood": "dark"
+  },
+  {
+   "at": "Ça lui coûterait",
+   "set": "home",
+   "cam": "screen",
+   "screen": [
+    "APPEL MAMAN",
+    "-150 €",
+    "r"
+   ],
+   "slam": "SA SEMAINE",
+   "mood": "dark"
+  },
+  {
+   "at": "Son voisin",
+   "set": "villa",
+   "cam": "wide",
+   "who": "voisin",
+   "pose": "cheer",
+   "face": "grin"
+  },
+  {
+   "at": "chante sous",
+   "set": "villa",
+   "cam": "face",
+   "who": "voisin",
+   "pose": "cheer",
+   "face": "grin",
+   "slam": "LA LA LA…",
+   "slamCol": "w"
+  },
+  {
+   "at": "Et il paye",
+   "set": "villa",
+   "cam": "medium",
+   "who": "voisin",
+   "pose": "armsCross",
+   "face": "smug"
+  },
+  {
+   "at": "Mais personne",
+   "set": "town",
+   "cam": "aerial",
+   "slam": "POURQUOI ?",
+   "slamCol": "w"
+  },
+  {
+   "at": "Un jour",
+   "set": "town",
+   "cam": "back",
+   "who": "malo",
+   "walk": true,
+   "face": "neutral"
+  },
+  {
+   "at": "Dans le hall",
+   "set": "hall",
+   "cam": "wide",
+   "who": "malo",
+   "walk": true,
+   "face": "worried",
+   "mood": "dark"
+  },
+  {
+   "at": "une statue",
+   "set": "hall",
+   "cam": "object",
+   "obj": "statue",
+   "slam": "EN OR",
+   "mood": "dark"
+  },
+  {
+   "at": "le doigt",
+   "set": "hall",
+   "cam": "face",
+   "who": "malo",
+   "face": "shock",
+   "pose": "shock",
+   "mood": "dark"
+  },
+  {
+   "at": "Sur un pupitre",
+   "set": "hall",
+   "cam": "object",
+   "obj": "book",
+   "book": [
+    "REGISTRE",
+    "DE LA VILLE"
+   ],
+   "mood": "dark"
+  },
+  {
+   "at": "Malo l'ouvre",
+   "set": "hall",
+   "cam": "medium",
+   "who": "malo",
+   "spot": "lect",
+   "pose": "readBook",
+   "face": "worried",
+   "mood": "dark"
+  },
+  {
+   "at": "Il y a vingt",
+   "set": "hall",
+   "cam": "object",
+   "obj": "book",
+   "book": [
+    "IL Y A 20 ANS",
+    "PARLER :",
+    "GRATUIT"
+   ],
+   "slam": "GRATUIT",
+   "slamCol": "w",
+   "mood": "dark"
+  },
+  {
+   "at": "toute la ville",
+   "set": "town",
+   "cam": "wide",
+   "crowd": "cheer",
+   "slam": "HA HA HA",
+   "slamCol": "w"
+  },
+  {
+   "at": "Vexé",
+   "set": "hall",
+   "cam": "medium",
+   "who": "boss",
+   "spot": "b",
+   "pose": "sitThrone",
+   "face": "angry",
+   "hit": true,
+   "mood": "dark"
+  },
+  {
+   "at": "Et chaque euro",
+   "set": "hall",
+   "cam": "object",
+   "obj": "portrait",
+   "slam": "DANS SA POCHE",
+   "mood": "dark"
+  },
+  {
+   "at": "Malo referme",
+   "set": "hall",
+   "cam": "face",
+   "who": "malo",
+   "spot": "lect",
+   "face": "angry",
+   "mood": "dark"
+  },
+  {
+   "at": "Parce qu'ici",
+   "set": "hall",
+   "cam": "medium",
+   "who": "malo",
+   "spot": "lect",
+   "pose": "armsCross",
+   "face": "angry",
+   "mood": "dark"
+  },
+  {
+   "at": "Mais à la télé",
+   "set": "home",
+   "cam": "screen",
+   "screen": [
+    "DÉCRET",
+    "N° 2",
+    "r"
+   ],
+   "mood": "dark"
+  },
+  {
+   "at": "Dès demain",
+   "set": "town",
+   "cam": "screen",
+   "screen": [
+    "1 PENSÉE",
+    "= 1 €",
+    "r"
+   ],
+   "slam": "PENSER|= 1 €",
+   "hit": true
+  },
+  {
+   "at": "Et toi",
+   "set": "town",
+   "cam": "gate",
+   "who": "malo",
+   "walk": true,
+   "face": "worried",
+   "screen": [
+    "CHAQUE MOT",
+    "-1 €",
+    "r"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+node_modules/
+kit/p*/full/
+kit/p*/sh/
+kit/p*/x/

@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "puppeteer-core": "^25.18.1",
+    "three": "^0.170.0",
+    "three-bvh-csg": "^0.0.17",
+    "three-mesh-bvh": "^0.8.3"
+  }
+}

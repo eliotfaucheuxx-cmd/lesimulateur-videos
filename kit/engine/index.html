@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#000;overflow:hidden} canvas{display:block}
+@font-face{font-family:Poppins;src:url(/fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:Bebas;src:url(/fonts/bebas.woff2)}
+@font-face{font-family:JBM;src:url(/fonts/jbm700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(/fonts/inter700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(/fonts/inter900.woff2);font-weight:900}
+@font-face{font-family:Montserrat;src:url(/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:Anton;src:url(/fonts/Anton_400Regular.ttf)}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><script type="module">
+try {
+  await Promise.all(['700 40px Poppins','40px Bebas','700 40px JBM','700 40px Inter','900 40px Inter','900 40px Montserrat','40px Anton'].map(f=>document.fonts.load(f)));
+  await import('./main.js');
+} catch (e) { console.log('BOOT ERR', e.message, e.stack); window.FAILED = true; }
+</script></body></html>
