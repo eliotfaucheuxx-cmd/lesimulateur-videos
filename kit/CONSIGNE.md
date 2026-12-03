@@ -3,6 +3,11 @@
 ÉCONOMIE D'ABORD (forfait de l'utilisateur) : ne lis aucun fichier du moteur sauf en cas d'erreur, commandes silencieuses,
 UNE seule image regardée (la planche), pas de recherche web, pas de sous-agent, 1 tour de correction maximum.
 
+## Histoire (demande du 03/12 : « plus loufoque », budget plus large pour l'écriture)
+- Avant d'écrire : trouver 5 règles absurdes, garder la PLUS loufoque (celle qui fait dire « attends… quoi ? »).
+- Le script contient au moins 3 gags absurdes concrets (objet, animal, métier, situation du quotidien qui déraille) et un
+  retournement final inattendu qui pousse la règle encore plus loin. Ton : conte cruel et drôle, jamais de violence.
+
 ## Règles absolues
 - Jamais de publication sans un « go » explicite de l'utilisateur pour CETTE vidéo : avant, seulement un brouillon Buffer.
 - Pas de violence graphique. Pas de personnage, marque ou style protégé. Case « contenu IA » NON cochée (isAiGenerated: false).
